@@ -3,11 +3,13 @@
 // =====================================================================
 
 const CONFIG = {
-    // ⏱️ Tempo de Delay: Formato "Minutos:Segundos"
-    // Exemplo: "34:00" = 34 minutos | "00:30" = 30 segundos (para testes)
-    // Nota: 3 segundos extras são adicionados automaticamente como
-    // compensação pelo tempo médio até o lead dar play no vídeo
-    tempoDeDelay: "2:23:00",
+    // ⏱️ Tempo de Delay: Formato "Horas:Minutos:Segundos"
+    // Exemplo: "02:23:00" = 2 horas e 23 minutos
+    // Exemplo: "00:34:00" = 34 minutos
+    // Exemplo: "00:00:30" = 30 segundos (para testes)
+    // Nota: 3 segundos extras são adicionados automaticamente
+    // como compensação pelo tempo médio até o lead dar play no vídeo
+    tempoDeDelay: "02:23:00",
 
     // 🔗 Links de Checkout dos Botões (GLPatches)
     linkPote2: "https://lifebalancepeak.com/b?p=GPP2V1&b=341&fid=640&fnid=2&pfnid=1&pg=9467&aff_id=1002",
@@ -27,11 +29,19 @@ document.addEventListener("DOMContentLoaded", function() {
     document.getElementById('card-3-bottles').href = CONFIG.linkPote3;
 
     // 2. SISTEMA DE DELAY DA OFERTA E NOTIFICAÇÕES
+    // Formato: Horas:Minutos:Segundos
     function calcularDelayEmMilissegundos(tempoStr) {
         const partes = tempoStr.split(':');
-        const minutos = parseInt(partes[0], 10) || 0;
-        const segundos = parseInt(partes[1], 10) || 0;
-        const totalSegundos = (minutos * 60) + segundos;
+
+        const horas = parseInt(partes[0], 10) || 0;
+        const minutos = parseInt(partes[1], 10) || 0;
+        const segundos = parseInt(partes[2], 10) || 0;
+
+        const totalSegundos =
+            (horas * 3600) +
+            (minutos * 60) +
+            segundos;
+
         return totalSegundos * 1000;
     }
 
@@ -51,15 +61,15 @@ document.addEventListener("DOMContentLoaded", function() {
             "https://raw.githubusercontent.com/Douglasbadigital/todayandnow.site/refs/heads/main/vsl/images/2-bottles.png",
             "https://raw.githubusercontent.com/Douglasbadigital/todayandnow.site/refs/heads/main/vsl/images/6-bottles.png",
             "https://raw.githubusercontent.com/Douglasbadigital/todayandnow.site/refs/heads/main/vsl/images/3-bottles.png",
-            "https://cdn.elasticfunnels.io/123/assets/media/Group 507.png",
+            "https://cdn.elasticfunnels.io/123/assets/media/Group%20507.png",
             "https://cdn.elasticfunnels.io/123/assets/media/MBP_BUTTON_1.png",
             "https://elasticfunnels-cdn.b-cdn.net/111/assets/cards.avif",
             "https://cdn.elasticfunnels.io/132/assets/media/SELOS.png",
             "https://storage.googleapis.com/download/storage/v1/b/asper-digital/o/1%2Fmedia%2FE7JAROAGZBRMEOBX.webp?generation=1708000145505835&alt=media"
         ];
+
         imagens.forEach(src => { new Image().src = src; });
     }, tempoPreload);
-
 
     // 4. FUNÇÃO DE REVELAR SEÇÃO
     function revelarSecao() {
@@ -108,30 +118,57 @@ document.addEventListener("DOMContentLoaded", function() {
         }
     });
 
-
     // 7. SISTEMA DO CONTADOR DE PESSOAS ASSISTINDO (Roda desde o início)
-    function getRandomInt(min, max) { return Math.floor(Math.random() * (max - min + 1) + min); }
+    function getRandomInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1) + min);
+    }
+
     function updateCounter() {
-        var currentCount = parseInt(document.getElementById('viewsCount').textContent.replace(/,/g, ''), 10);
+        var currentCount = parseInt(
+            document.getElementById('viewsCount').textContent.replace(/,/g, ''),
+            10
+        );
+
         var increment = getRandomInt(1, 5);
         var nextCount = currentCount + increment;
+
         document.getElementById('viewsCount').textContent = nextCount.toLocaleString('en-US');
+
         var nextDelay = getRandomInt(1500, 3000);
         setTimeout(updateCounter, nextDelay);
     }
+
     document.getElementById('viewsCount').textContent = '71,712';
     updateCounter();
 
-
     // 8. SISTEMA DE NOTIFICAÇÕES FALSAS DE COMPRA (POP-UPS)
     const customerNames = [
-        "Harper", "Noah", "Oliver", "Elijah", "William", "James", "Benjamin", "Lucas", "Henry", "Alexander", "Matt", "Paul",
-        "Emma", "Olivia", "Ava", "Sophia", "Isabella", "Mia", "Charlotte", "Amelia", "Emily", "Abigail"
+        "Harper", "Noah", "Oliver", "Elijah", "William", "James",
+        "Benjamin", "Lucas", "Henry", "Alexander", "Matt", "Paul",
+        "Emma", "Olivia", "Ava", "Sophia", "Isabella", "Mia",
+        "Charlotte", "Amelia", "Emily", "Abigail"
     ];
+
     const states = [
-        {"name": "Alabama", "abbreviation": "al"}, {"name": "Alaska", "abbreviation": "ak"}, {"name": "Arizona", "abbreviation": "az"}, {"name": "Arkansas", "abbreviation": "ar"}, {"name": "California", "abbreviation": "ca"}, {"name": "Colorado", "abbreviation": "co"}, {"name": "Florida", "abbreviation": "fl"}, {"name": "Georgia", "abbreviation": "ga"}, {"name": "Hawaii", "abbreviation": "hi"}, {"name": "Illinois", "abbreviation": "il"}, {"name": "Texas", "abbreviation": "tx"}, {"name": "New York", "abbreviation": "ny"}
+        {"name": "Alabama", "abbreviation": "al"},
+        {"name": "Alaska", "abbreviation": "ak"},
+        {"name": "Arizona", "abbreviation": "az"},
+        {"name": "Arkansas", "abbreviation": "ar"},
+        {"name": "California", "abbreviation": "ca"},
+        {"name": "Colorado", "abbreviation": "co"},
+        {"name": "Florida", "abbreviation": "fl"},
+        {"name": "Georgia", "abbreviation": "ga"},
+        {"name": "Hawaii", "abbreviation": "hi"},
+        {"name": "Illinois", "abbreviation": "il"},
+        {"name": "Texas", "abbreviation": "tx"},
+        {"name": "New York", "abbreviation": "ny"}
     ];
-    const productNames = ["6 Packs of GLPatches", "3 Packs of GLPatches", "6 Packs of GLPatches"];
+
+    const productNames = [
+        "6 Packs of GLPatches",
+        "3 Packs of GLPatches",
+        "6 Packs of GLPatches"
+    ];
 
     function startAllNotifications() {
         const purchaseNotification = document.getElementById('purchase-notification');
@@ -153,9 +190,11 @@ document.addEventListener("DOMContentLoaded", function() {
 
             setTimeout(() => {
                 purchaseNotification.classList.add('show');
+
                 setTimeout(() => {
                     purchaseNotification.classList.remove('show');
                     purchaseNotification.classList.add('hide');
+
                     setTimeout(() => purchaseNotification.classList.remove('hide'), 500);
                 }, 10000);
             }, 500);
